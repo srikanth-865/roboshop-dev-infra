@@ -1,0 +1,32 @@
+resource "aws_instance" "bastion" {
+  ami           = data.aws_ami.srikanth.id
+  instance_type = "t3.micro"
+  vpc_security_group_ids = [local.bastion_sg_id]  #as we use vpc so attach bastion sg_id
+  subnet_id = local.public_subnet_ids
+  # we extending partiton size with this by passing values to bashtion.sh.tfpl file
+     user_data = templatefile("${path.module}/bastion.sh.tftpl",{
+   partition_number = 4
+    extend_size = 30
+         })
+ #By  default weonly 20gb now we add 50gb, for bastion is sufficient to run that y weuse root block
+   root_block_device {
+    volume_type           = "gp3"
+    volume_size           = 50
+    delete_on_termination = true
+  
+   tags = merge(
+    {
+    Name = "${local.common_name}-bastion"
+    },
+     local.common_tags
+  )
+   }
+
+
+  tags = merge(
+    {
+    Name = "${local.common_name}-bastion"
+    },
+     local.common_tags
+  )
+}
