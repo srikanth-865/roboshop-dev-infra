@@ -5,9 +5,13 @@ data "aws_ssm_parameter" "redis_sg_id" {  # we are taking bastion security group
   name = "/${var.project}/${var.environment}/redis_sg_id"
 }
 
+data "aws_ssm_parameter" "rabbitmq_sg_id" {  # we are taking bastion security group  id by parametr store
+  name = "/${var.project}/${var.environment}/rabbitmq_sg_id"
+}
 data "aws_ssm_parameter" "database_subnet_ids" {  # we are taking bastion security group  id by parametr store
   name = "/${var.project}/${var.environment}/database_subnet_ids"
 }
+ 
 
 
 # we are taking ami_id 
