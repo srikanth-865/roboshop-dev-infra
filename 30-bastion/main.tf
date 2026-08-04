@@ -8,10 +8,10 @@ resource "aws_instance" "bastion" {
    partition_number = 4
     extend_size = 30
          })
- #By  default weonly 20gb now we add 50gb, for bastion is sufficient to run that y weuse root block
+ #By  default we only get 20gb now we get as 50gb,by adding 30gb growpart  for bastion is sufficient to run that y weuse root block
    root_block_device {
     volume_type           = "gp3"
-    volume_size           = 50
+    volume_size           = 50 
     delete_on_termination = true
   
    tags = merge(
