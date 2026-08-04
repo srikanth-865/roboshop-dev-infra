@@ -3,11 +3,14 @@ resource "aws_instance" "bastion" {
   instance_type = "t3.micro"
   vpc_security_group_ids = [local.bastion_sg_id]  #as we use vpc so attach bastion sg_id
   subnet_id = local.public_subnet_ids
+  iam_instance_profile = aws_iam_instance_profile.bastion.name
+
   # we extending partiton size with this by passing values to bashtion.sh.tfpl file
      user_data = templatefile("${path.module}/bastion.sh.tftpl",{
    partition_number = 4
     extend_size = 30
          })
+
  #By  default we only get 20gb now we get as 50gb,by adding 30gb growpart  for bastion is sufficient to run that y weuse root block
    root_block_device {
     volume_type           = "gp3"
@@ -21,7 +24,6 @@ resource "aws_instance" "bastion" {
      local.common_tags
   )
    }
-
 
   tags = merge(
     {
