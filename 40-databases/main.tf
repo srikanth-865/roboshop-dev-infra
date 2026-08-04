@@ -39,3 +39,45 @@ connection {
     ]
   }
 }
+
+resource "aws_instance" "redis" {
+  ami           = data.aws_ami.srikanth.id
+  instance_type = "t3.micro"
+  vpc_security_group_ids = [local.redis_sg_id]  #as we use vpc so attach bastion sg_id
+  subnet_id = local.database_subnet_ids
+
+  tags = merge(
+    {
+    Name = "${local.common_name}-redis"
+    },
+     local.common_tags
+  )
+}
+
+#terraform_data its like provisioner but it has capability to update/delete/create ,provisioner only use as atcreate time and destroy time
+resource "terraform_data" "redis" {
+  triggers_replace = [
+    aws_instance.redis.id,
+  ]
+
+
+connection {
+      type = "ssh"
+      user = "ec2-user"
+      password = "DevOps321"
+      host = aws_instance.mongodb.private_ip
+    }
+     
+
+  provisioner "file" {  #copying local to remote 
+    source      = "bootstrap.sh"
+    destination = "/tmp/bootstrap.sh"
+  }
+
+  provisioner "remote-exec" { #for executing script with passing vslues
+    inline = [
+      "chmod +x /tmp/bootstrap.sh",
+       "sudo sh /tmp/bootstrap.sh redis ${var.environment}"
+    ]
+  }
+}
