@@ -10,3 +10,6 @@ variable "zone_id" {
 variable "domain_name" {
   default = "srikanth865.online"
 }
+variable "mysql_root_password" {  
+  type = string
+}
