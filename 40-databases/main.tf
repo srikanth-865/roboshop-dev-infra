@@ -12,6 +12,7 @@ resource "aws_instance" "mongodb" {
   )
 }
 
+#terraform_data its like provisioner but it has capability to update/delete/create ,provisioner only use as atcreate time and destroy time
 resource "terraform_data" "mongodb" {
   triggers_replace = [
     aws_instance.mongodb.id,

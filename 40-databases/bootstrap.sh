@@ -1,6 +1,6 @@
 #!/bin/bash
-component = $1
-environment = $2
+component=$1  #mongodb
+environment=$2  #Dev
   dnf install ansible -y
   mkdir -p /var/log/roboshop/
   chown ec2-user:ec2-user /var/log/roboshop
@@ -11,4 +11,4 @@ environment = $2
   git clone  https://github.com/srikanth-865/roboshop-ansible-v3.git
   cd roboshop-ansible-v3
   git pull
-  ansible-playbook -e component = $component -e env = $environment roboshop.yaml
+  ansible-playbook -e component=$component -e env=$environment roboshop.yaml
